@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Início - Lanchonete Express{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+    <h1 class="display-5 fw-bold text-dark">Bem-vindo ao Sistema de Gestão</h1>
+    <p class="col-md-12 fs-5 text-muted">Controle de forma ágil, modular e padronizada os clientes e fornecedores da nossa rede em expansão.</p>
+    <hr class="my-4">
+    <div class="d-flex justify-content-center gap-3">
+        <a href="/clientes" class="btn btn-primary btn-lg">Gerenciar Clientes</a>
+        <a href="/fornecedores" class="btn btn-success btn-lg">Gerenciar Fornecedores</a>
+    </div>
+</div>
+{% endblock %}

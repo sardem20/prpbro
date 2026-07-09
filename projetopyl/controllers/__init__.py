@@ -1,0 +1,2 @@
+from controllers.cliente_controller import cliente_blueprint
+from controllers.fornecedor_controller import fornecedor_blueprint

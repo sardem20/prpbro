@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Fornecedores - Lanchonete Express{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-4 mb-4">
+            <h3 class="h5 mb-3 text-success">Cadastrar Fornecedor</h3>
+            <form action="/fornecedores" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Nome da Empresa</label>
+                    <input type="text" name="nome_empresa" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">CNPJ</label>
+                    <input type="text" name="cnpj" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Insumo / Produto Fornecido</label>
+                    <input type="text" name="produto_fornecido" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Salvar Fornecedor</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="h5 mb-3">Fornecedores Parceiros</h3>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Empresa</th>
+                            <th>CNPJ</th>
+                            <th>Insumo</th>
+                            <th>Criado em</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in fornecedores %}
+                        <tr>
+                            <td>{{ f.id }}</td>
+                            <td><strong>{{ f.nome_empresa }}</strong></td>
+                            <td>{{ f.cnpj }}</td>
+                            <td><span class="badge bg-secondary">{{ f.produto_fornecido }}</span></td>
+                            <td class="text-muted small">{{ f.data_criacao.strftime('%d/%m/%Y') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-3">Nenhum fornecedor cadastrado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
